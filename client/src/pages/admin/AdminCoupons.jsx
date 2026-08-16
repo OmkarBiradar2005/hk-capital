@@ -1,0 +1,1 @@
+﻿const AdminCoupons = () => { return <div className='container-main py-20'><h1 className='section-heading'>AdminCoupons</h1><p className='text-brand-gray-500 mt-4'>Coming soon — Phase 2/7</p></div>; }; export default AdminCoupons;

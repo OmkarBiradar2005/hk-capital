@@ -1,0 +1,3 @@
+This directory is reserved for temporary local file handling.
+In production, all product images are stored on Cloudinary.
+Do not store permanent files here.

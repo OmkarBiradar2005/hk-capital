@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer base {
+  :root {
+    --color-gold: #C9A84C;
+    --color-gold-light: #E2C97A;
+    --color-black: #0A0A0A;
+    --color-white: #F5F5F5;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body text-brand-gray-900 bg-brand-white;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    line-height: 1.2;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background-color: #C9A84C;
+    color: #0A0A0A;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────────────── */
+  /* Note: 'group' cannot be used with @apply in Tailwind v3 — apply it directly in JSX */
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm tracking-wider transition-all duration-200 cursor-pointer select-none bg-brand-black text-brand-white px-6 py-3 hover:bg-brand-gray-800 active:scale-95;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm tracking-wider transition-all duration-200 cursor-pointer select-none bg-brand-gold text-brand-black px-6 py-3 hover:bg-brand-gold-light active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm tracking-wider transition-all duration-200 cursor-pointer select-none border border-brand-black text-brand-black px-6 py-3 hover:bg-brand-black hover:text-brand-white active:scale-95;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm tracking-wider transition-all duration-200 cursor-pointer select-none border border-brand-gold text-brand-gold px-6 py-3 hover:bg-brand-gold hover:text-brand-black active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 font-medium text-sm tracking-wider transition-all duration-200 cursor-pointer select-none text-brand-gray-700 px-4 py-2 hover:text-brand-black hover:bg-brand-gray-100 active:scale-95;
+  }
+
+  .btn-sm {
+    @apply !px-4 !py-2 !text-xs;
+  }
+
+  .btn-lg {
+    @apply !px-8 !py-4 !text-base;
+  }
+
+  /* ─── Product Card ─────────────────────────────────────── */
+  /* 'group' class applied directly in JSX className, not here */
+  .product-card {
+    @apply relative bg-white overflow-hidden cursor-pointer;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-card-image {
+    @apply relative overflow-hidden bg-brand-gray-100;
+    aspect-ratio: 3 / 4;
+  }
+
+  .product-card-image img {
+    @apply absolute inset-0 w-full h-full object-cover;
+    transition: transform 0.7s ease;
+  }
+
+  /* ─── Inputs ──────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3 border border-brand-gray-200 bg-white text-brand-gray-900 text-sm outline-none transition-all duration-200 placeholder:text-brand-gray-400;
+  }
+
+  .input:focus {
+    border-color: #0A0A0A;
+  }
+
+  .label {
+    @apply block text-xs font-medium tracking-wider uppercase text-brand-gray-600 mb-2;
+  }
+
+  /* ─── Layout ──────────────────────────────────────────── */
+  .container-main {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1440px;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  /* ─── Typography ──────────────────────────────────────── */
+  .section-heading {
+    @apply font-heading text-3xl md:text-4xl text-brand-black;
+  }
+
+  .section-subheading {
+    @apply text-brand-gray-500 text-sm tracking-widest uppercase mt-2;
+  }
+
+  .gold-divider {
+    @apply mx-auto my-4 bg-brand-gold;
+    width: 3rem;
+    height: 2px;
+  }
+
+  /* ─── Badges ──────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center text-xs font-medium px-2 py-0.5 tracking-wide;
+  }
+
+  .badge-new {
+    @apply badge bg-brand-black text-brand-white;
+  }
+
+  .badge-sale {
+    @apply badge bg-red-500 text-white;
+  }
+
+  .badge-bestseller {
+    @apply badge bg-brand-gold text-brand-black;
+  }
+
+  /* ─── Skeleton ────────────────────────────────────────── */
+  .skeleton {
+    @apply rounded;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* ─── Admin Nav ───────────────────────────────────────── */
+  .admin-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sm text-brand-gray-400 transition-colors duration-150 cursor-pointer w-full text-left;
+  }
+
+  .admin-nav-item:hover {
+    @apply text-brand-white bg-brand-gray-800;
+  }
+
+  .admin-nav-item.active {
+    @apply text-brand-gold bg-brand-gray-800;
+    border-right: 2px solid #C9A84C;
+  }
+
+  /* ─── Admin Table ─────────────────────────────────────── */
+  .admin-table {
+    @apply w-full text-sm;
+  }
+
+  .admin-table th {
+    @apply text-left text-xs uppercase tracking-wider text-brand-gray-500 font-medium py-3 px-4 border-b border-brand-gray-200;
+  }
+
+  .admin-table td {
+    @apply py-3 px-4 border-b border-brand-gray-100 text-brand-gray-700;
+  }
+
+  .admin-table tr:hover td {
+    @apply bg-brand-gray-50;
+  }
+}
+
+@layer utilities {
+  .gold-text {
+    background: linear-gradient(135deg, #C9A84C 0%, #E2C97A 50%, #A8863A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
